@@ -1,7 +1,7 @@
 # Assignment 1: AWS Cloud Computing
 
 ## 🌐 **LIVE APPLICATION**
-**🚀 Access the deployed app:** **[http://3.87.46.15:8000](http://3.87.46.15:8000)**
+**🚀 Access the deployed app:** **[http://16.171.46.128:8000/](http://16.171.46.128:8000/))**
 
 ---
 
@@ -132,8 +132,8 @@ As per the assignment, the system must:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Assignment1_AWS_CE.git
-cd Assignment1_AWS_CE
+git clone https://github.com/YOUR_USERNAME/Assignment1_AWS.git
+cd Assignment1_AWS
 ```
 
 ### Step 2: Get Ticketmaster API Key
@@ -546,7 +546,7 @@ For issues or questions:
 
 ## 🔗 Repository Link
 
-**GitHub Repository:** https://github.com/YOUR_USERNAME/Assignment1_AWS_CE
+**GitHub Repository:** https://github.com/YOUR_USERNAME/Assignment1_AWS
 
 ---
 
@@ -554,4 +554,5 @@ For issues or questions:
 
 ---
 
-© 2026 UniEvent - Cloud Computing Assignment
+© MMAK
+
