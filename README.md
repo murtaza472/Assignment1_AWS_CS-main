@@ -5,10 +5,11 @@
 
 ---
 
-**Course:** CE 308/408 Cloud Computing  
+**Course:** CE 308 Cloud Computing  
 **Institution:** Ghulam Ishaq Khan Institute of Engineering Sciences and Technology  
 **Project:** Deployment of a Scalable University Event Management System on AWS  
 **System Name:** UniEvent
+**Registration Number:** 2023472
 
 ---
 
@@ -132,8 +133,8 @@ As per the assignment, the system must:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Assignment1_AWS.git
-cd Assignment1_AWS
+git clone https://github.com/YOUR_USERNAME/Assignment1_AWS_CE.git
+cd Assignment1_AWS_CE
 ```
 
 ### Step 2: Get Ticketmaster API Key
