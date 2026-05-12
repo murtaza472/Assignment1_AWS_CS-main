@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniEvent - University Events</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎓 UniEvent</h1>
+            <p class="tagline">Discover University Events</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="/" class="nav-link active">Home</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/health" class="nav-link">System Status</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Error Message (if any) -->
+        {% if error %}
+        <div class="alert alert-error">
+            <strong>⚠️ Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- Page Header -->
+        <section class="page-header">
+            <h2>Upcoming Events</h2>
+            <p>Find exciting events happening at your university</p>
+        </section>
+
+        <!-- Events Grid -->
+        {% if events and events|length > 0 %}
+        <section class="events-grid">
+            {% for event in events %}
+            <div class="event-card">
+                <!-- Event Image -->
+                <div class="event-image">
+                    {% if event.s3_image_url %}
+                    <img src="{{ event.s3_image_url }}" alt="{{ event.title }}" onerror="this.src='https://via.placeholder.com/400x300?text=Event+Image'">
+                    {% elif event.image_url %}
+                    <img src="{{ event.image_url }}" alt="{{ event.title }}" onerror="this.src='https://via.placeholder.com/400x300?text=Event+Image'">
+                    {% else %}
+                    <img src="https://via.placeholder.com/400x300?text=No+Image" alt="No image available">
+                    {% endif %}
+                </div>
+
+                <!-- Event Details -->
+                <div class="event-details">
+                    <h3 class="event-title">{{ event.title }}</h3>
+                    
+                    <div class="event-meta">
+                        {% if event.date %}
+                        <span class="meta-item">
+                            📅 {{ event.date }}{% if event.time %} {{ event.time }}{% endif %}
+                        </span>
+                        {% endif %}
+                        
+                        {% if event.venue or event.city %}
+                        <span class="meta-item">
+                            📍 {% if event.venue %}{{ event.venue }}{% endif %}{% if event.venue and event.city %}, {% endif %}{% if event.city %}{{ event.city }}{% endif %}
+                        </span>
+                        {% endif %}
+
+                        {% if event.category %}
+                        <span class="meta-item category">
+                            🏷️ {{ event.category }}
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    {% if event.description %}
+                    <p class="event-description">
+                        {{ event.description[:150] }}{% if event.description|length > 150 %}...{% endif %}
+                    </p>
+                    {% endif %}
+
+                    {% if event.url and event.url != '#' %}
+                    <a href="{{ event.url }}" class="event-link" target="_blank" rel="noopener noreferrer">
+                        Learn More →
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- Pagination (TODO: Implement if needed) -->
+        <!-- <div class="pagination">
+            <button class="btn">Previous</button>
+            <span>Page 1 of 1</span>
+            <button class="btn">Next</button>
+        </div> -->
+
+        {% else %}
+        <!-- No Events Message -->
+        <div class="no-events">
+            <h3>No events available</h3>
+            <p>Check back later for upcoming university events!</p>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; {{ current_year }} UniEvent. Built with AWS Cloud Architecture.</p>
+            <p class="footer-tech">
+                <small>Powered by: EC2 | S3 | ALB | VPC | IAM</small>
+            </p>
+        </div>
+    </footer>
+
+    <!-- TODO: Add JavaScript for dynamic features (optional) -->
+    <!-- <script src="{{ url_for('static', filename='script.js') }}"></script> -->
+</body>
+</html>

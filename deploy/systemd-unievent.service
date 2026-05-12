@@ -1,0 +1,182 @@
+# ==================================================================
+# Systemd Service Unit for UniEvent
+# ==================================================================
+# This service file allows UniEvent to run as a system service,
+# automatically starting on boot and restarting on failure.
+#
+# Installation:
+#   1. Copy to /etc/systemd/system/unievent.service
+#   2. Reload systemd: sudo systemctl daemon-reload
+#   3. Enable service: sudo systemctl enable unievent
+#   4. Start service: sudo systemctl start unievent
+#
+# Management Commands:
+#   sudo systemctl start unievent      # Start the service
+#   sudo systemctl stop unievent       # Stop the service
+#   sudo systemctl restart unievent    # Restart the service
+#   sudo systemctl status unievent     # Check status
+#   sudo journalctl -u unievent -f     # View logs (follow mode)
+# ==================================================================
+
+[Unit]
+# Service description
+Description=UniEvent Flask Application
+Documentation=https://github.com/your-org/unievent
+
+# Start after network is available
+After=network.target
+
+# Dependencies (optional - if using PostgreSQL, Redis, etc.)
+# Wants=postgresql.service redis.service
+
+[Service]
+# ==================================================================
+# Service Type
+# ==================================================================
+
+# Type: forking | simple | notify
+# Use 'notify' for Gunicorn (best), or 'simple' (works fine)
+Type=simple
+
+# ==================================================================
+# User and Group
+# ==================================================================
+
+# Run as non-root user for security
+User=ec2-user
+Group=ec2-user
+
+# For Ubuntu:
+# User=ubuntu
+# Group=ubuntu
+
+# ==================================================================
+# Working Directory
+# ==================================================================
+
+# Application root directory
+WorkingDirectory=/opt/unievent/app
+
+# ==================================================================
+# Environment Variables
+# ==================================================================
+
+# Environment: production (uses SSM Parameter Store)
+Environment="ENVIRONMENT=production"
+Environment="FLASK_ENV=production"
+Environment="APP_HOST=0.0.0.0"
+Environment="APP_PORT=5000"
+
+# AWS Region
+Environment="AWS_REGION=ap-southeast-1"
+Environment="AWS_DEFAULT_REGION=ap-southeast-1"
+
+# Python path (ensure virtual environment is used)
+Environment="PATH=/opt/unievent/app/venv/bin:/usr/local/bin:/usr/bin:/bin"
+
+# Optional: Load additional environment variables from file
+# EnvironmentFile=/opt/unievent/.env
+
+# ==================================================================
+# Execution Command
+# ==================================================================
+
+# Run Gunicorn with custom configuration
+ExecStart=/opt/unievent/app/venv/bin/gunicorn \
+    --config /opt/unievent/deploy/gunicorn.conf.py \
+    --chdir /opt/unievent/app \
+    main:app
+
+# Alternative: Use run-app.sh script
+# ExecStart=/bin/bash /opt/unievent/deploy/run-app.sh
+
+# ==================================================================
+# Restart Policy
+# ==================================================================
+
+# Restart on failure
+Restart=on-failure
+
+# Wait 5 seconds before restarting
+RestartSec=5
+
+# Maximum restart attempts
+StartLimitBurst=3
+StartLimitIntervalSec=60
+
+# ==================================================================
+# Process Management
+# ==================================================================
+
+# Send SIGTERM for graceful shutdown
+KillSignal=SIGTERM
+
+# Kill mode: control-group | process | mixed | none
+KillMode=mixed
+
+# Timeout for graceful shutdown (must be > gunicorn graceful_timeout)
+TimeoutStopSec=35
+
+# ==================================================================
+# Security (Hardening)
+# ==================================================================
+
+# Prevent privilege escalation
+NoNewPrivileges=true
+
+# Private /tmp directory for this service
+PrivateTmp=true
+
+# Read-only root filesystem (requires writable directories to be mounted)
+# ProtectSystem=full
+
+# Restrict access to /home, /root, /run/user
+# ProtectHome=true
+
+# ==================================================================
+# Logging
+# ==================================================================
+
+# Standard output and error logging
+StandardOutput=journal
+StandardError=journal
+
+# Syslog identifier (shows in journalctl)
+SyslogIdentifier=unievent
+
+[Install]
+# Start on multi-user runlevel (normal boot)
+WantedBy=multi-user.target
+
+# ==================================================================
+# Notes
+# ==================================================================
+#
+# 1. Service runs as non-root user 'ec2-user' (Amazon Linux)
+#    or 'ubuntu' (Ubuntu) for security
+#
+# 2. Application logs go to systemd journal:
+#    - View logs: sudo journalctl -u unievent
+#    - Follow logs: sudo journalctl -u unievent -f
+#    - Recent logs: sudo journalctl -u unievent -n 100
+#
+# 3. Environment variables:
+#    - Secrets loaded from AWS SSM Parameter Store (in production)
+#    - Or use EnvironmentFile=/opt/unievent/.env for .env file
+#
+# 4. Health monitoring:
+#    - ALB health checks hit /health endpoint
+#    - systemd automatically restarts on failure
+#
+# 5. Deployment workflow:
+#    a. Update code: git pull
+#    b. Install deps: source venv/bin/activate && pip install -r requirements.txt
+#    c. Restart service: sudo systemctl restart unievent
+#
+# 6. Zero-downtime deployment (with multiple instances):
+#    a. ALB marks instance unhealthy during restart
+#    b. Update code and restart service
+#    c. ALB marks instance healthy again
+#    d. Repeat for other instances
+#
+# ==================================================================

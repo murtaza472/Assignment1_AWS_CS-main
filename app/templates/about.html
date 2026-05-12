@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - UniEvent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎓 UniEvent</h1>
+            <p class="tagline">Discover University Events</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/about" class="nav-link active">About</a>
+            <a href="/health" class="nav-link">System Status</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="page-header">
+            <h2>About UniEvent</h2>
+            <p>Cloud-Native Event Management System</p>
+        </section>
+
+        <section class="about-content">
+            <!-- Project Overview -->
+            <div class="about-card">
+                <h3>📚 Project Overview</h3>
+                <p>
+                    UniEvent is a production-ready AWS cloud architecture for a university event management system. 
+                    This project demonstrates comprehensive cloud engineering skills including infrastructure design, 
+                    security implementation, API integration, and deployment automation.
+                </p>
+            </div>
+
+            <!-- Architecture -->
+            <div class="about-card">
+                <h3>🏗️ AWS Architecture</h3>
+                <p><strong>System Information:</strong></p>
+                <ul class="info-list">
+                    <li><strong>Application:</strong> {{ info.app_name }}</li>
+                    <li><strong>Version:</strong> {{ info.version }}</li>
+                    <li><strong>Description:</strong> {{ info.description }}</li>
+                    <li><strong>Environment:</strong> {{ info.environment }}</li>
+                </ul>
+
+                <p><strong>AWS Services Used:</strong></p>
+                <ul class="services-list">
+                    {% for service, description in info.services.items() %}
+                    <li>
+                        <strong>{{ service }}:</strong> {{ description }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Data Source -->
+            <div class="about-card">
+                <h3>🎫 Data Source</h3>
+                <p>
+                    Events are fetched from <strong>{{ info.data_source }}</strong>, which provides:
+                </p>
+                <ul class="info-list">
+                    <li>5,000 requests per day (free tier)</li>
+                    <li>Real-time event data with images</li>
+                    <li>Multiple event categories (Music, Sports, Arts)</li>
+                    <li>Comprehensive event metadata</li>
+                </ul>
+            </div>
+
+            <!-- Features -->
+            <div class="about-card">
+                <h3>✨ Key Features</h3>
+                <ul class="features-list">
+                    <li>✅ <strong>High Availability:</strong> Multi-AZ deployment with automatic failover</li>
+                    <li>✅ <strong>Secure Architecture:</strong> EC2 instances in private subnets, IAM roles</li>
+                    <li>✅ <strong>Load Balancing:</strong> Application Load Balancer with health checks</li>
+                    <li>✅ <strong>Object Storage:</strong> S3 for secure image storage with encryption</li>
+                    <li>✅ <strong>Secret Management:</strong> AWS SSM Parameter Store (no hardcoded credentials)</li>
+                    <li>✅ <strong>API Integration:</strong> Real-time event fetching with error handling</li>
+                    <li>✅ <strong>Production-Ready:</strong> Gunicorn WSGI server, systemd service</li>
+                </ul>
+            </div>
+
+            <!-- Architecture Highlights -->
+            <div class="about-card">
+                <h3>🔐 Security & Design</h3>
+                <div class="architecture-grid">
+                    <div class="arch-item">
+                        <strong>Network Isolation</strong>
+                        <p>EC2 instances in private subnets with no public IPs</p>
+                    </div>
+                    <div class="arch-item">
+                        <strong>Least Privilege</strong>
+                        <p>IAM roles with minimal required permissions</p>
+                    </div>
+                    <div class="arch-item">
+                        <strong>Encrypted Storage</strong>
+                        <p>S3 server-side encryption for all objects</p>
+                    </div>
+                    <div class="arch-item">
+                        <strong>Health Monitoring</strong>
+                        <p>ALB health checks with automatic instance replacement</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="about-card">
+                <h3>💻 Technology Stack</h3>
+                <div class="tech-grid">
+                    <div class="tech-category">
+                        <h4>Backend</h4>
+                        <ul>
+                            <li>Python 3.9+</li>
+                            <li>Flask 2.3</li>
+                            <li>Gunicorn</li>
+                            <li>boto3 (AWS SDK)</li>
+                        </ul>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Frontend</h4>
+                        <ul>
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>Jinja2 Templates</li>
+                            <li>Responsive Design</li>
+                        </ul>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Infrastructure</h4>
+                        <ul>
+                            <li>AWS EC2</li>
+                            <li>AWS S3</li>
+                            <li>AWS ALB</li>
+                            <li>AWS VPC</li>
+                            <li>AWS IAM</li>
+                        </ul>
+                    </div>
+                    <div class="tech-category">
+                        <h4>DevOps</h4>
+                        <ul>
+                            <li>Systemd</li>
+                            <li>Nginx (optional)</li>
+                            <li>AWS CLI</li>
+                            <li>Git</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cost Estimate -->
+            <div class="about-card">
+                <h3>💰 Cost Estimate</h3>
+                <p>Monthly AWS costs (with Free Tier):</p>
+                <table class="cost-table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Free Tier</th>
+                            <th>Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>EC2 (2× t2.micro)</td>
+                            <td>750 hrs/month</td>
+                            <td>$0 - $17</td>
+                        </tr>
+                        <tr>
+                            <td>Application Load Balancer</td>
+                            <td>750 hrs/month</td>
+                            <td>$0 - $16</td>
+                        </tr>
+                        <tr>
+                            <td>NAT Gateway</td>
+                            <td>-</td>
+                            <td>~$32</td>
+                        </tr>
+                        <tr>
+                            <td>S3 Storage</td>
+                            <td>5 GB</td>
+                            <td><$1</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2"><strong>Total</strong></td>
+                            <td><strong>~$16 - $48</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Contact/Links -->
+            <div class="about-card">
+                <h3>🔗 Learn More</h3>
+                <p>This project was developed as a university cloud computing assignment to demonstrate:</p>
+                <ul class="info-list">
+                    <li>AWS cloud architecture design</li>
+                    <li>Security best practices</li>
+                    <li>High availability patterns</li>
+                    <li>Production deployment workflows</li>
+                </ul>
+                <p class="note">
+                    <strong>Note:</strong> This is an educational project. Production deployments would require 
+                    additional hardening, monitoring, backup strategies, and compliance considerations.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; {{ current_year }} UniEvent. Built with AWS Cloud Architecture.</p>
+            <p class="footer-tech">
+                <small>Powered by: EC2 | S3 | ALB | VPC | IAM</small>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

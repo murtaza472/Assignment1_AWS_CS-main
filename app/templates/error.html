@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error {{ error_code }} - UniEvent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎓 UniEvent</h1>
+            <p class="tagline">Discover University Events</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/health" class="nav-link">System Status</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="error-page">
+            <div class="error-content">
+                <div class="error-icon">
+                    {% if error_code == 404 %}
+                    🔍
+                    {% elif error_code == 500 %}
+                    ⚠️
+                    {% else %}
+                    ❌
+                    {% endif %}
+                </div>
+                
+                <h2>{{ error_code }}</h2>
+                
+                <h3>
+                    {% if error_code == 404 %}
+                    Page Not Found
+                    {% elif error_code == 500 %}
+                    Internal Server Error
+                    {% else %}
+                    Error
+                    {% endif %}
+                </h3>
+                
+                <p class="error-message">
+                    {% if error_message %}
+                    {{ error_message }}
+                    {% elif error_code == 404 %}
+                    The page you're looking for doesn't exist.
+                    {% elif error_code == 500 %}
+                    Something went wrong on our end. Please try again later.
+                    {% else %}
+                    An unexpected error occurred.
+                    {% endif %}
+                </p>
+                
+                <div class="error-actions">
+                    <a href="/" class="btn">
+                        ← Back to Home
+                    </a>
+                    <a href="/about" class="btn btn-secondary">
+                        About UniEvent
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 UniEvent. Built with AWS Cloud Architecture.</p>
+            <p class="footer-tech">
+                <small>Powered by: EC2 | S3 | ALB | VPC | IAM</small>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
